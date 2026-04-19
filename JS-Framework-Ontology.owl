@@ -1,0 +1,180 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://js-frameworks-ontology.org/js_frameworks#"
+     xml:base="http://js-frameworks-ontology.org/js_frameworks"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+
+    <owl:Ontology rdf:about="http://js-frameworks-ontology.org/js_frameworks"/>
+
+    <!-- CLASSES -->
+    <owl:Class rdf:about="#SoftwareEntity"/>
+
+    <owl:Class rdf:about="#Framework">
+        <rdfs:subClassOf rdf:resource="#SoftwareEntity"/>
+        <!-- Cardinality Restriction -->
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="#developedBy"/>
+                <owl:minQualifiedCardinality rdf:datatype="xsd:nonNegativeInteger">1</owl:minQualifiedCardinality>
+                <owl:onClass rdf:resource="#Company"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+
+    <owl:Class rdf:about="#FrontendFramework">
+        <rdfs:subClassOf rdf:resource="#Framework"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="#BackendFramework">
+        <rdfs:subClassOf rdf:resource="#Framework"/>
+    </owl:Class>
+
+    <!-- NEW CLASS FOR REASONING -->
+    <owl:Class rdf:about="#MetaFramework">
+        <rdfs:subClassOf rdf:resource="#FrontendFramework"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="#Company"/>
+    <owl:Class rdf:about="#ProgrammingLanguage"/>
+    <owl:Class rdf:about="#ArchitecturePattern"/>
+
+    <!-- DISJOINTNESS -->
+    <owl:AllDisjointClasses>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="#FrontendFramework"/>
+            <rdf:Description rdf:about="#BackendFramework"/>
+        </owl:members>
+    </owl:AllDisjointClasses>
+
+    <!-- OBJECT PROPERTIES -->
+    <owl:ObjectProperty rdf:about="#developedBy">
+        <rdfs:domain rdf:resource="#Framework"/>
+        <rdfs:range rdf:resource="#Company"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#usesLanguage">
+        <rdfs:domain rdf:resource="#Framework"/>
+        <rdfs:range rdf:resource="#ProgrammingLanguage"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#usesArchitecture">
+        <rdfs:domain rdf:resource="#Framework"/>
+        <rdfs:range rdf:resource="#ArchitecturePattern"/>
+    </owl:ObjectProperty>
+
+    <!-- DATA PROPERTIES -->
+    <owl:DatatypeProperty rdf:about="#releaseYear">
+        <rdfs:domain rdf:resource="#Framework"/>
+        <rdfs:range rdf:resource="xsd:integer"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="#supportsSSR">
+        <rdfs:domain rdf:resource="#Framework"/>
+        <rdfs:range rdf:resource="xsd:boolean"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="#popularityRank">
+        <rdfs:domain rdf:resource="#Framework"/>
+        <rdfs:range rdf:resource="xsd:integer"/>
+    </owl:DatatypeProperty>
+
+    <!-- ARCHITECTURE PATTERNS -->
+    <owl:NamedIndividual rdf:about="#ComponentBased">
+        <rdf:type rdf:resource="#ArchitecturePattern"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="#MVC">
+        <rdf:type rdf:resource="#ArchitecturePattern"/>
+    </owl:NamedIndividual>
+
+    <!-- FRONTEND FRAMEWORKS -->
+    <owl:NamedIndividual rdf:about="#React">
+        <rdf:type rdf:resource="#FrontendFramework"/>
+        <developedBy rdf:resource="#Meta"/>
+        <usesLanguage rdf:resource="#JavaScript"/>
+        <usesArchitecture rdf:resource="#ComponentBased"/>
+        <releaseYear rdf:datatype="xsd:integer">2013</releaseYear>
+        <popularityRank rdf:datatype="xsd:integer">1</popularityRank>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="#Angular">
+        <rdf:type rdf:resource="#FrontendFramework"/>
+        <developedBy rdf:resource="#Google"/>
+        <usesLanguage rdf:resource="#TypeScript"/>
+        <usesArchitecture rdf:resource="#MVC"/>
+        <popularityRank rdf:datatype="xsd:integer">2</popularityRank>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="#Vue">
+        <rdf:type rdf:resource="#FrontendFramework"/>
+        <developedBy rdf:resource="#Evan_You"/>
+        <usesLanguage rdf:resource="#JavaScript"/>
+        <usesArchitecture rdf:resource="#ComponentBased"/>
+        <popularityRank rdf:datatype="xsd:integer">3</popularityRank>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="#Svelte">
+        <rdf:type rdf:resource="#FrontendFramework"/>
+        <developedBy rdf:resource="#Rich_Harris"/>
+        <usesLanguage rdf:resource="#JavaScript"/>
+        <popularityRank rdf:datatype="xsd:integer">4</popularityRank>
+    </owl:NamedIndividual>
+
+    <!-- META FRAMEWORKS -->
+    <owl:NamedIndividual rdf:about="#NextJS">
+        <rdf:type rdf:resource="#MetaFramework"/>
+        <developedBy rdf:resource="#Vercel"/>
+        <usesLanguage rdf:resource="#TypeScript"/>
+        <supportsSSR rdf:datatype="xsd:boolean">true</supportsSSR>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="#NuxtJS">
+        <rdf:type rdf:resource="#MetaFramework"/>
+        <developedBy rdf:resource="#Community"/>
+        <supportsSSR rdf:datatype="xsd:boolean">true</supportsSSR>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="#Remix">
+        <rdf:type rdf:resource="#MetaFramework"/>
+        <developedBy rdf:resource="#Shopify"/>
+        <supportsSSR rdf:datatype="xsd:boolean">true</supportsSSR>
+    </owl:NamedIndividual>
+
+    <!-- BACKEND FRAMEWORKS -->
+    <owl:NamedIndividual rdf:about="#Express">
+        <rdf:type rdf:resource="#BackendFramework"/>
+        <developedBy rdf:resource="#StrongLoop"/>
+        <usesLanguage rdf:resource="#JavaScript"/>
+        <releaseYear rdf:datatype="xsd:integer">2010</releaseYear>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="#NestJS">
+        <rdf:type rdf:resource="#BackendFramework"/>
+        <developedBy rdf:resource="#Kamil_Mysliwiec"/>
+        <usesLanguage rdf:resource="#TypeScript"/>
+    </owl:NamedIndividual>
+
+    <owl:NamedIndividual rdf:about="#Fastify">
+        <rdf:type rdf:resource="#BackendFramework"/>
+        <developedBy rdf:resource="#NearForm"/>
+    </owl:NamedIndividual>
+
+    <!-- COMPANIES -->
+    <owl:NamedIndividual rdf:about="#Meta"><rdf:type rdf:resource="#Company"/></owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#Google"><rdf:type rdf:resource="#Company"/></owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#Vercel"><rdf:type rdf:resource="#Company"/></owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#Shopify"><rdf:type rdf:resource="#Company"/></owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#StrongLoop"><rdf:type rdf:resource="#Company"/></owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#NearForm"><rdf:type rdf:resource="#Company"/></owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#Kamil_Mysliwiec"><rdf:type rdf:resource="#Company"/></owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#Rich_Harris"><rdf:type rdf:resource="#Company"/></owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#Evan_You"><rdf:type rdf:resource="#Company"/></owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#Community"><rdf:type rdf:resource="#Company"/></owl:NamedIndividual>
+
+    <!-- LANGUAGES -->
+    <owl:NamedIndividual rdf:about="#JavaScript"><rdf:type rdf:resource="#ProgrammingLanguage"/></owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#TypeScript"><rdf:type rdf:resource="#ProgrammingLanguage"/></owl:NamedIndividual>
+
+</rdf:RDF>
